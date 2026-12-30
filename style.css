@@ -1,228 +1,358 @@
-
 :root {
     --bg: #080d18;
-        --card: #111b2d;
-            --text: #f4f7ff;
-                --muted: #9baac0;
-                    --accent: #00d9ff;
-                        --border: rgba(255,255,255,0.1);
-                        }
+    --card: #111b2d;
+    --text: #f4f7ff;
+    --muted: #9baac0;
+    --accent: #00d9ff;
+    --border: rgba(255,255,255,0.1);
+    --shadow: rgba(0,0,0,0.35);
+}
 
-                        body.light {
-                            --bg: #f1f5fb;
-                                --card: #ffffff;
-                                    --text: #142033;
-                                        --muted: #64748b;
-                                            --accent: #007bff;
-                                                --border: rgba(0,0,0,0.1);
-                                                }
+body.light {
+    --bg: #f1f5fb;
+    --card: #ffffff;
+    --text: #142033;
+    --muted: #64748b;
+    --accent: #007bff;
+    --border: rgba(0,0,0,0.1);
+    --shadow: rgba(0,0,0,0.1);
+}
 
-                                                * {
-                                                    margin: 0;
-                                                        padding: 0;
-                                                            box-sizing: border-box;
-                                                            }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-                                                            body {
-                                                                min-height: 100vh;
-                                                                    background: var(--bg);
-                                                                        color: var(--text);
-                                                                            font-family: Arial, sans-serif;
-                                                                                transition: background 0.3s, color 0.3s;
-                                                                                }
+html {
+    scroll-behavior: smooth;
+}
 
-                                                                                .topbar {
-                                                                                    width: 100%;
-                                                                                        padding: 22px 8%;
-                                                                                            display: flex;
-                                                                                                align-items: center;
-                                                                                                    justify-content: space-between;
-                                                                                                    }
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(0,217,255,0.07), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
 
-                                                                                                    .brand {
-                                                                                                        font-size: 22px;
-                                                                                                            font-weight: 800;
-                                                                                                                color: var(--text);
-                                                                                                                    text-decoration: none;
-                                                                                                                        letter-spacing: 2px;
-                                                                                                                        }
+/* HEADER */
 
-                                                                                                                        .brand span {
-                                                                                                                            color: var(--accent);
-                                                                                                                            }
+.topbar {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-                                                                                                                            .theme-toggle {
-                                                                                                                                width: 45px;
-                                                                                                                                    height: 45px;
-                                                                                                                                        border-radius: 50%;
-                                                                                                                                            border: 1px solid var(--border);
-                                                                                                                                                background: var(--card);
-                                                                                                                                                    font-size: 20px;
-                                                                                                                                                        cursor: pointer;
-                                                                                                                                                        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
 
-                                                                                                                                                        .container {
-                                                                                                                                                            display: flex;
-                                                                                                                                                                justify-content: center;
-                                                                                                                                                                    align-items: center;
-                                                                                                                                                                        padding: 35px 18px;
-                                                                                                                                                                        }
+.brand span {
+    color: var(--accent);
+}
 
-                                                                                                                                                                        .profile-card {
-                                                                                                                                                                            position: relative;
-                                                                                                                                                                                overflow: hidden;
-                                                                                                                                                                                    width: 100%;
-                                                                                                                                                                                        max-width: 430px;
-                                                                                                                                                                                            padding: 40px 25px;
-                                                                                                                                                                                                text-align: center;
-                                                                                                                                                                                                    background: var(--card);
-                                                                                                                                                                                                        border: 1px solid var(--border);
-                                                                                                                                                                                                            border-radius: 25px;
-                                                                                                                                                                                                                box-shadow: 0 20px 70px rgba(0,0,0,0.18);
-                                                                                                                                                                                                                }
+.brand-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
 
-                                                                                                                                                                                                                .profile-glow {
-                                                                                                                                                                                                                    position: absolute;
-                                                                                                                                                                                                                        top: -100px;
-                                                                                                                                                                                                                            left: 50%;
-                                                                                                                                                                                                                                transform: translateX(-50%);
-                                                                                                                                                                                                                                    width: 250px;
-                                                                                                                                                                                                                                        height: 250px;
-                                                                                                                                                                                                                                            background: var(--accent);
-                                                                                                                                                                                                                                                filter: blur(120px);
-                                                                                                                                                                                                                                                    opacity: 0.17;
-                                                                                                                                                                                                                                                    }
+.theme-toggle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-                                                                                                                                                                                                                                                    .avatar {
-                                                                                                                                                                                                                                                        position: relative;
-                                                                                                                                                                                                                                                            display: flex;
-                                                                                                                                                                                                                                                                justify-content: center;
-                                                                                                                                                                                                                                                                    align-items: center;
-                                                                                                                                                                                                                                                                        width: 105px;
-                                                                                                                                                                                                                                                                            height: 105px;
-                                                                                                                                                                                                                                                                                margin: 0 auto 22px;
-                                                                                                                                                                                                                                                                                    border: 2px solid var(--accent);
-                                                                                                                                                                                                                                                                                        border-radius: 50%;
-                                                                                                                                                                                                                                                                                            background: var(--bg);
-                                                                                                                                                                                                                                                                                                color: var(--accent);
-                                                                                                                                                                                                                                                                                                    font-size: 48px;
-                                                                                                                                                                                                                                                                                                        font-weight: bold;
-                                                                                                                                                                                                                                                                                                            box-shadow: 0 0 30px rgba(0,217,255,0.2);
-                                                                                                                                                                                                                                                                                                            }
+.theme-toggle:hover {
+    border-color: var(--accent);
+    transform: rotate(15deg);
+}
 
-                                                                                                                                                                                                                                                                                                            .eyebrow {
-                                                                                                                                                                                                                                                                                                                color: var(--accent);
-                                                                                                                                                                                                                                                                                                                    font-size: 11px;
-                                                                                                                                                                                                                                                                                                                        letter-spacing: 4px;
-                                                                                                                                                                                                                                                                                                                            margin-bottom: 12px;
-                                                                                                                                                                                                                                                                                                                            }
+/* MAIN CONTAINER */
 
-                                                                                                                                                                                                                                                                                                                            h1 {
-                                                                                                                                                                                                                                                                                                                                font-size: 32px;
-                                                                                                                                                                                                                                                                                                                                    margin-bottom: 8px;
-                                                                                                                                                                                                                                                                                                                                    }
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
 
-                                                                                                                                                                                                                                                                                                                                    h2 {
-                                                                                                                                                                                                                                                                                                                                        color: var(--accent);
-                                                                                                                                                                                                                                                                                                                                            font-size: 14px;
-                                                                                                                                                                                                                                                                                                                                                font-weight: 600;
-                                                                                                                                                                                                                                                                                                                                                    margin-bottom: 18px;
-                                                                                                                                                                                                                                                                                                                                                    }
+/* PROFILE CARD */
 
-                                                                                                                                                                                                                                                                                                                                                    .description {
-                                                                                                                                                                                                                                                                                                                                                        color: var(--muted);
-                                                                                                                                                                                                                                                                                                                                                            font-size: 14px;
-                                                                                                                                                                                                                                                                                                                                                                line-height: 1.7;
-                                                                                                                                                                                                                                                                                                                                                                    margin-bottom: 25px;
-                                                                                                                                                                                                                                                                                                                                                                    }
+.profile-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 28px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 25px 80px var(--shadow);
+    transition: background 0.3s, border 0.3s;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                    .social-links {
-                                                                                                                                                                                                                                                                                                                                                                        display: flex;
-                                                                                                                                                                                                                                                                                                                                                                            justify-content: center;
-                                                                                                                                                                                                                                                                                                                                                                                flex-wrap: wrap;
-                                                                                                                                                                                                                                                                                                                                                                                    gap: 12px;
-                                                                                                                                                                                                                                                                                                                                                                                        margin-bottom: 28px;
-                                                                                                                                                                                                                                                                                                                                                                                        }
+.profile-card > :not(.profile-glow) {
+    position: relative;
+    z-index: 1;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                        .social-links a {
-                                                                                                                                                                                                                                                                                                                                                                                            color: var(--text);
-                                                                                                                                                                                                                                                                                                                                                                                                font-size: 13px;
-                                                                                                                                                                                                                                                                                                                                                                                                    text-decoration: none;
-                                                                                                                                                                                                                                                                                                                                                                                                        padding: 10px 15px;
-                                                                                                                                                                                                                                                                                                                                                                                                            border: 1px solid var(--border);
-                                                                                                                                                                                                                                                                                                                                                                                                                border-radius: 20px;
-                                                                                                                                                                                                                                                                                                                                                                                                                }
+.profile-glow {
+    position: absolute;
+    top: -110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+    height: 270px;
+    background: var(--accent);
+    filter: blur(120px);
+    opacity: 0.18;
+    pointer-events: none;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                .social-links a:hover {
-                                                                                                                                                                                                                                                                                                                                                                                                                    border-color: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                                                                        color: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                                                                        }
+/* PROFILE PHOTO */
 
-                                                                                                                                                                                                                                                                                                                                                                                                                        .actions {
-                                                                                                                                                                                                                                                                                                                                                                                                                            display: flex;
-                                                                                                                                                                                                                                                                                                                                                                                                                                gap: 12px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                    margin-bottom: 30px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+.avatar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 48px;
+    font-weight: bold;
+    box-shadow: 0 0 35px rgba(0,217,255,0.22);
+    overflow: hidden;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                    .actions button {
-                                                                                                                                                                                                                                                                                                                                                                                                                                        flex: 1;
-                                                                                                                                                                                                                                                                                                                                                                                                                                            padding: 14px 8px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                border-radius: 12px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                    border: 1px solid var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                        background: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                            color: #06111b;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                font-weight: bold;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                    font-size: 12px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        cursor: pointer;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
+.profile-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    z-index: 2;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        .actions button:last-child {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                            background: transparent;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                color: var(--accent);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+.avatar span {
+    position: relative;
+    z-index: 1;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                .actions button:active {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    transform: scale(0.97);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+/* PROFILE INFORMATION */
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    .qr-section {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        border-top: 1px solid var(--border);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            padding-top: 25px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+    font-weight: bold;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            #qrcode {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                display: flex;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    justify-content: center;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        margin-bottom: 12px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
+h1 {
+    font-size: 34px;
+    margin-bottom: 9px;
+    letter-spacing: 0.5px;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        #qrcode img {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            border: 8px solid white;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                border-radius: 8px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+h2 {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                .qr-section p {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    color: var(--muted);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        font-size: 10px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            letter-spacing: 3px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            footer {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                text-align: center;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    padding: 20px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        color: var(--muted);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            font-size: 10px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                letter-spacing: 2px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    line-height: 2;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+/* SOCIAL LINKS */
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @media (max-width: 400px) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        .profile-card {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                padding: 32px 17px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        h1 {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                font-size: 28px;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+.social-links a {
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    transition: 0.25s;
+}
+
+.social-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 15px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #06111b;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.actions button:last-child {
+    background: transparent;
+    color: var(--accent);
+}
+
+.actions button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,217,255,0.15);
+}
+
+.actions button:active {
+    transform: scale(0.97);
+}
+
+/* QR CODE */
+
+.qr-section {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+#qrcode img,
+#qrcode canvas {
+    border: 8px solid white;
+    border-radius: 8px;
+    background: white;
+}
+
+.qr-section p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2.2;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-card {
+    animation: fadeUp 0.7s ease;
+}
+
+/* TABLETS AND PHONES */
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 18px 6%;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .profile-card {
+        padding: 38px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-card {
+        padding: 32px 17px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .avatar {
+        width: 105px;
+        height: 105px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .actions button {
+        font-size: 11px;
+        padding: 13px 5px;
+    }
+}
