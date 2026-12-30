@@ -3,70 +3,92 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="theme-color" content="#080d18">
-                <meta name="description" content="CORNEH TECH Digital Business Card. Connect with us.">
-                    <title>CORNEH | Digital Card</title>
-                        <link rel="stylesheet" href="style.css">
-                        </head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="CORNEH TECH Digital Business Card. Connect with us.">
 
-                        <body>
+    <title>CORNEH | Digital Card</title>
 
-                            <header class="topbar">
-                                    <a href="#" class="brand">CORNEH<span>TECH</span></a>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-                                            <button id="themeToggle" class="theme-toggle">
-                                                        ☀️
-                                                                </button>
-                                                                    </header>
+<body>
 
-                                                                        <main class="container">
+    <header class="topbar">
+        <a href="#" class="brand">
+            <img
+                src="images/corneh-tech-logo.png"
+                alt="CORNEH TECH Logo"
+                class="brand-logo"
+                onerror="this.style.display='none'"
+            >
+            CORNEH<span>TECH</span>
+        </a>
 
-                                                                                <section class="profile-card">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">
+            ☀️
+        </button>
+    </header>
 
-                                                                                            <div class="profile-glow"></div>
+    <main class="container">
 
-                                                                                                        <div class="avatar">C</div>
+        <section class="profile-card">
 
-                                                                                                                    <p class="eyebrow">DIGITAL IDENTITY</p>
+            <div class="profile-glow"></div>
 
-                                                                                                                                <h1>Cornelius</h1>
+            <div class="avatar">
+                <img
+                    src="images/profile-photo.jpg"
+                    alt="Cornelius profile photo"
+                    class="profile-photo"
+                    onerror="this.style.display='none'"
+                >
+                <span>C</span>
+            </div>
 
-                                                                                                                                            <h2>Founder | CORNEH TECH</h2>
+            <p class="eyebrow">DIGITAL IDENTITY</p>
 
-                                                                                                                                                        <p class="description">
-                                                                                                                                                                        Engineering innovation. Building technology.
-                                                                                                                                                                                        Creating possibilities.
-                                                                                                                                                                                                    </p>
+            <h1>Cornelius</h1>
 
-                                                                                                                                                                                                                <div class="social-links">
-                                                                                                                                                                                                                                <a href="#" aria-label="GitHub">GitHub</a>
-                                                                                                                                                                                                                                                <a href="#" aria-label="LinkedIn">LinkedIn</a>
-                                                                                                                                                                                                                                                                <a href="#" aria-label="WhatsApp">WhatsApp</a>
-                                                                                                                                                                                                                                                                            </div>
+            <h2>Founder | CORNEH TECH</h2>
 
-                                                                                                                                                                                                                                                                                        <div class="actions">
-                                                                                                                                                                                                                                                                                                        <button id="saveContact">Save Contact</button>
-                                                                                                                                                                                                                                                                                                                        <button id="shareCard">Share Card</button>
-                                                                                                                                                                                                                                                                                                                                    </div>
+            <p class="description">
+                Engineering innovation. Building technology.
+                Creating possibilities.
+            </p>
 
-                                                                                                                                                                                                                                                                                                                                                <div class="qr-section">
-                                                                                                                                                                                                                                                                                                                                                                <div id="qrcode"></div>
-                                                                                                                                                                                                                                                                                                                                                                                <p>SCAN TO CONNECT</p>
-                                                                                                                                                                                                                                                                                                                                                                                            </div>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub">GitHub</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="WhatsApp">WhatsApp</a>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                    </section>
+            <div class="actions">
+                <button id="saveContact" type="button">
+                    Save Contact
+                </button>
 
-                                                                                                                                                                                                                                                                                                                                                                                                        </main>
+                <button id="shareCard" type="button">
+                    Share Card
+                </button>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                            <footer>
-                                                                                                                                                                                                                                                                                                                                                                                                                    <p>© 2026 CORNEH TECH</p>
-                                                                                                                                                                                                                                                                                                                                                                                                                            <p>POWERED BY INNOVATION</p>
-                                                                                                                                                                                                                                                                                                                                                                                                                                </footer>
+            <div class="qr-section">
+                <div id="qrcode"></div>
+                <p>SCAN TO CONNECT</p>
+            </div>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-                                                                                                                                                                                                                                                                                                                                                                                                                                        <script src="script.js"></script>
+        </section>
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                        </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                        </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                        
+    </main>
+
+    <footer>
+        <p>© 2026 CORNEH TECH</p>
+        <p>POWERED BY CORNEH</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
